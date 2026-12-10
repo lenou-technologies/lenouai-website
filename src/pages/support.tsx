@@ -67,7 +67,7 @@ export default function Support() {
               <p>For a booking, a visit, points, balance or a membership, please contact your salon. Something not working in the app? Contact us.</p>
               <h4>Account deletion</h4>
               <p>In the app: Profile → Delete Account. Your visits, points and balance stay with each salon; ask the salon if you want them removed.</p>
-              <p><a href={APPS.mylenou} className="text-link" data-testid="link-support-mylenou">MyLeNou on the App Store</a></p>
+              <p><a href={APPS.mylenou} className="text-link" data-testid="link-support-mylenou">my.lenouai.com</a> · <a href={APPS.mylenouAppStore} className="text-link" data-testid="link-support-mylenou-store">MyLeNou on the App Store</a></p>
             </article>
           </div>
         </section>
