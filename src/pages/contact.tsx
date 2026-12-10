@@ -13,7 +13,7 @@ export default function Contact() {
         <div className="contact-grid">
           <section className="contact-card" aria-labelledby="c-gen">
             <h2 id="c-gen">General questions</h2>
-            <p>Questions about LeNou AI, its upcoming launch, or this website.</p>
+            <p>Questions about LeNou Technologies, our apps, or this website.</p>
             <EmailValue value={config.generalEmail} testId="link-email-general" />
           </section>
           <section className="contact-card" aria-labelledby="c-biz">
@@ -25,11 +25,11 @@ export default function Contact() {
             <h2 id="c-tel">Call or text</h2>
             <p>The LeNou support line, for questions about LeNou products.</p>
             <PhoneValue testId="link-phone-contact" />
-            <SmsNote />
+            <div className="sms-note"><SmsNote /></div>
           </section>
           <section className="contact-card" aria-labelledby="c-sup">
             <h2 id="c-sup">Product support</h2>
-            <p>Help with the app once it is available, and technical issues.</p>
+            <p>Help with LeNouAI, LeNouPOS or MyLeNou, and technical issues.</p>
             <Link href="/support" className="text-link" data-testid="link-contact-support">Visit the support page</Link>
           </section>
         </div>

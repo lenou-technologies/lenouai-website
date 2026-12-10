@@ -33,8 +33,12 @@ try {
     ]) {
       html = html.replace(new RegExp(`<meta ${attribute}="${name}"[^>]*>`), `<meta ${attribute}="${name}" content="${escape(value)}" />`);
     }
-    if (route === '/privacy' || route === '/terms') html = html.replace('content="index, follow"', 'content="noindex, follow"');
-    if (origin) {
+    if (route === '/privacy' || route === '/terms' || meta.redirect) html = html.replace('content="index, follow"', 'content="noindex, follow"');
+    if (meta.redirect) {
+      // A page that moved: send the browser on even without JavaScript.
+      const target = escape(meta.redirect);
+      html = html.replace('</head>', `<meta http-equiv="refresh" content="0; url=${target}" /><link rel="canonical" href="${target}" /></head>`);
+    } else if (origin) {
       const canonical = escape(origin + route);
       html = html.replace('</head>', `<link rel="canonical" href="${canonical}" /><meta property="og:url" content="${canonical}" /></head>`);
     }
@@ -48,7 +52,7 @@ try {
   }
   await writeFile(resolve(output, 'robots.txt'), `User-agent: *\nAllow: /\n${origin ? `Sitemap: ${origin}/sitemap.xml\n` : '# Sitemap will be generated when the owner configures websiteUrl.\n'}`);
   if (origin) {
-    const routes = Object.keys(pages).filter(route => route !== '/privacy' && route !== '/terms');
+    const routes = Object.keys(pages).filter(route => route !== '/privacy' && route !== '/terms' && !pages[route].redirect);
     await writeFile(resolve(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${escape(origin + route)}</loc></url>`).join('')}</urlset>\n`);
   }
   console.log(`Pre-rendered ${Object.keys(pages).length} pages with unique metadata. ${origin ? 'Sitemap and canonical URLs generated.' : 'Absolute URLs and sitemap pending verified websiteUrl; no domain invented.'}`);
