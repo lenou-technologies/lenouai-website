@@ -20,7 +20,7 @@ export function usePageMeta(route: RouteKey) {
     setMeta('property', 'og:title', m.title);
     setMeta('property', 'og:description', m.description);
     setMeta('property', 'og:type', 'website');
-    setMeta('property', 'og:site_name', 'LeNou AI');
+    setMeta('property', 'og:site_name', config.brandName);
     setMeta('name', 'twitter:title', m.title);
     setMeta('name', 'twitter:description', m.description);
     setMeta('name', 'robots', route === '/privacy' || route === '/terms' ? 'noindex, follow' : 'index, follow');

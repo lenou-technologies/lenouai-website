@@ -1,88 +1,124 @@
 import { Link } from 'wouter';
-import { Shell } from '@/components/site';
-import { ConceptPreview } from '@/components/concept';
-import { usePageMeta } from '@/lib/site';
+import { Shell, APPS } from '@/components/site';
+import { config, usePageMeta } from '@/lib/site';
 
-const FEATURES = [
-  { n: '01', t: 'Personal Finance', d: 'Organize manually entered expenses, bills, debts, and financial information in one calm, readable place.', k: 'You type it in. You stay in control of what is recorded.' },
-  { n: '02', t: 'Business Organization', d: 'Manage business-related financial records and operational tasks alongside the rest of your life, without blurring the two.', k: 'Separate spaces for personal and business matters.' },
-  { n: '03', t: 'Daily Planning', d: 'Keep track of tasks, schedules, and important activities so the day ahead feels considered rather than crowded.', k: 'Gentle structure for busy weeks.' },
-  { n: '04', t: 'Your Personal AI Assistant', d: 'An AI assistant whose name is chosen by each user during account setup. It is designed to help you find, summarize, and organize what you have entered.', k: 'Your assistant, your chosen name.' },
-  { n: '05', t: 'Duo', d: 'A permission-based collaboration experience for trusted people, including friends, family members, and partners. You decide what is shared, and with whom.', k: 'Sharing only by explicit permission.' },
-  { n: '06', t: 'Receipt Organization', d: 'Capture and organize receipt information so records are easier to find when you need them.', k: 'Less paper, more order.' },
+type App = {
+  id: string; name: string; icon: string; bordered?: boolean; who: string; text: string;
+  points: string[]; where: string; href: string; button: string;
+};
+
+const APP_LIST: App[] = [
+  {
+    id: 'lenouai', name: 'LeNouAI', icon: '/apps/lenouai.png', bordered: true,
+    who: 'For busy people and small business owners',
+    text: 'Your AI life assistant. Keep your plans, money, business records and receipts in one calm place, with Nori, an assistant that helps you organize what you enter.',
+    points: ['Daily planning and tasks', 'Personal and business money you enter yourself', 'Receipts and voice notes'],
+    where: 'iPhone · Android coming soon', href: APPS.lenouai, button: 'Visit app.lenouai.com',
+  },
+  {
+    id: 'lenoupos', name: 'LeNouPOS', icon: '/apps/lenoupos.png',
+    who: 'For nail salons, spas and hair salons',
+    text: "The salon's front desk, break room and team in one app: check-in, fair turns, appointments, checkout and payroll.",
+    points: ['Fair turns on a break-room iPad', 'Online booking and a salon website', 'Technician app with daily earnings'],
+    where: 'iPad and iPhone · Plans from $199 a month', href: APPS.lenoupos, button: 'Visit pos.lenouai.com',
+  },
+  {
+    id: 'mylenou', name: 'MyLeNou', icon: '/apps/mylenou.png',
+    who: 'For guests of salons that use LeNouPOS',
+    text: 'Your salon in your pocket. Book a visit, check in when you arrive, and see your points, balance and past visits in one place.',
+    points: ['Book, move or cancel appointments', 'Scan to check in at the salon', 'Points, balance and e-gifts'],
+    where: 'App Store · Google Play coming soon', href: APPS.mylenou, button: 'Get MyLeNou on the App Store',
+  },
 ];
 
 export default function Home() {
   usePageMeta('/');
   return (
     <Shell>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-bg" aria-hidden="true"><span className="orb o1" /><span className="orb o2" /></div>
-        <div className="wrap hero-grid">
-          <div>
-            <p className="status-pill reveal" data-testid="status-launch"><span className="dot" aria-hidden="true" />Coming Soon on iOS and Android</p>
-            <h1 id="hero-title" className="display-xl reveal d1">Bring clarity to your life <em>and</em> finances.</h1>
-            <p className="lede reveal d2">LeNou AI is being developed to bring personal finance, business organization, daily planning, and a personalized AI assistant together in one thoughtfully designed experience.</p>
-            <div className="cta-row reveal d3">
-              <Link href="/about" className="btn btn-primary" data-testid="link-hero-about">Learn about LeNou AI</Link>
-              <a href="#capabilities" className="btn btn-ghost" data-testid="link-hero-capabilities">See what it is designed to do</a>
-            </div>
+      <section className="band home-hero" aria-labelledby="hero-title">
+        <div className="wrap">
+          <p className="eyebrow light reveal">{config.legalCompanyName} · Edmond, Oklahoma</p>
+          <h1 id="hero-title" className="display-xl reveal d1">Thoughtful apps for busy lives, and for the salons that care for them.</h1>
+          <p className="lede reveal d2">We make three apps that work together: LeNouAI for your day, LeNouPOS for the salon front desk, and MyLeNou for salon guests.</p>
+          <div className="cta-row reveal d3">
+            <a href="#apps" className="btn btn-gold" data-testid="link-hero-apps">See Our Apps</a>
+            <Link href="/contact" className="btn btn-outline-light" data-testid="link-hero-contact">Contact Us</Link>
           </div>
-          <div className="reveal d2"><ConceptPreview /></div>
         </div>
       </section>
 
-      <section className="intro wrap" aria-labelledby="what-title">
-        <p className="eyebrow">What LeNou AI is</p>
-        <h2 id="what-title" className="display-md">One quiet place for the things that tend to scatter.</h2>
-        <div className="intro-cols">
-          <p>LeNou AI is an AI-assisted personal finance, business organization, and productivity app currently in development. It is designed to help you keep manually entered financial details, business records, plans, and receipts organized together, with an assistant you name yourself.</p>
-          <p>It is an organizational tool. LeNou AI does not connect directly to bank accounts, and it does not provide banking, lending, investment, or tax advice. It simply helps you see what you have chosen to record, more clearly.</p>
-        </div>
-      </section>
-
-      <section id="capabilities" className="features" aria-labelledby="cap-title">
+      <section id="apps" className="section" aria-labelledby="apps-title" style={{ scrollMarginTop: 76 }}>
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Core capabilities &middot; planned for launch</p>
-            <h2 id="cap-title" className="display-md">Six areas, designed to work as one.</h2>
+            <p className="eyebrow">Our Apps</p>
+            <h2 id="apps-title" className="display-md">One family, three apps.</h2>
           </div>
-          <ol className="feature-list">
-            {FEATURES.map(f => (
-              <li key={f.n} className="feature" data-testid={`card-feature-${f.n}`}>
-                <span className="f-num" aria-hidden="true">{f.n}</span>
+          <div className="app-grid">
+            {APP_LIST.map(a => (
+              <article key={a.id} className="app-card" aria-labelledby={`app-${a.id}`} data-testid={`card-app-${a.id}`}>
+                <img src={a.icon} alt={`${a.name} app icon`} width={72} height={72} className={a.bordered ? 'app-icon bordered' : 'app-icon'} />
                 <div>
-                  <h3>{f.t}</h3>
-                  <p>{f.d}</p>
+                  <h3 id={`app-${a.id}`}>{a.name}</h3>
+                  <p className="app-for">{a.who}</p>
                 </div>
-                <p className="f-key">{f.k}</p>
-              </li>
+                <p>{a.text}</p>
+                <ul>{a.points.map(p => <li key={p}>{p}</li>)}</ul>
+                <p className="app-where">{a.where}</p>
+                <a href={a.href} className="btn btn-primary" data-testid={`link-app-${a.id}`}>{a.button}</a>
+              </article>
             ))}
-          </ol>
-          <p className="fine">All features described here are in development and may change before public release. None have been publicly launched.</p>
+          </div>
         </div>
       </section>
 
-      <section className="principles wrap" aria-labelledby="pr-title">
-        <h2 id="pr-title" className="sr-only">Principles</h2>
-        <div className="principle"><span>Clarity</span><p>Information arranged so it can be understood at a glance.</p></div>
-        <div className="principle"><span>Simplicity</span><p>Fewer screens, fewer decisions, less noise.</p></div>
-        <div className="principle"><span>Control</span><p>You choose what to enter, what to share, and what your assistant is called.</p></div>
+      <section className="wrap" aria-labelledby="together-title" style={{ paddingBottom: '4.5rem' }}>
+        <div className="together">
+          <div>
+            <h2 id="together-title">Built to work together</h2>
+            <p>A salon runs on LeNouPOS. Its guests book and pay in MyLeNou. The owner keeps the rest of life in order with LeNouAI.</p>
+          </div>
+          <div>
+            <h3>Salon to guest</h3>
+            <p>A booking made in MyLeNou lands on the salon's LeNouPOS appointment book right away, and the guest's points follow every visit.</p>
+          </div>
+          <div>
+            <h3>One support line</h3>
+            <p>Whichever app you use, the same LeNou team answers the phone and your texts.</p>
+          </div>
+        </div>
       </section>
 
-      <section className="closing" aria-labelledby="close-title">
-        <div className="wrap closing-inner">
+      <section className="about-band section" aria-labelledby="about-title">
+        <div className="wrap two-col">
           <div>
-            <p className="eyebrow light">Launch status</p>
-            <h2 id="close-title" className="display-md">Coming Soon on iOS and Android.</h2>
-            <p>LeNou AI is preparing for public launch. There is nothing to sign up for yet, and no app to download today.</p>
+            <p className="eyebrow">About</p>
+            <h2 id="about-title" className="display-md">Made in a real salon.</h2>
           </div>
-          <ul className="quick-links">
-            <li><Link href="/about" data-testid="link-quick-about">About<span aria-hidden="true">&rarr;</span></Link></li>
-            <li><Link href="/support" data-testid="link-quick-support">Support<span aria-hidden="true">&rarr;</span></Link></li>
-            <li><Link href="/privacy" data-testid="link-quick-privacy">Privacy Policy<span aria-hidden="true">&rarr;</span></Link></li>
-            <li><Link href="/contact" data-testid="link-quick-contact">Contact<span aria-hidden="true">&rarr;</span></Link></li>
-          </ul>
+          <div>
+            <p>{config.legalCompanyName} is a small software company in Edmond, Oklahoma. Our team also runs a head spa and nail salon, so every feature is used at a real front desk before it reaches yours.</p>
+            <p>We keep our apps simple, calm and fair: clear prices, no surprise fees, and your data kept private.</p>
+            <Link href="/about" className="text-link" data-testid="link-home-about">More about us</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="contact-title">
+        <div className="wrap contact-row">
+          <div>
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title" className="display-md">Talk to us.</h2>
+            <p className="lede" style={{ marginTop: '.8rem' }}>Questions about an app, a salon plan or a partnership. We answer from 9 AM to 5 PM Central Time.</p>
+          </div>
+          <div className="phone-card">
+            <p className="label">Call or text</p>
+            <a href={`tel:${config.supportPhone}`} className="big" data-testid="link-home-phone">{config.supportPhoneDisplay}</a>
+            <p className="label">{config.supportPhoneWords}</p>
+          </div>
+          <div className="mail-card">
+            <p className="label">Email</p>
+            <a href={`mailto:${config.generalEmail}`} className="text-link big" data-testid="link-home-email">{config.generalEmail}</a>
+            <Link href="/support" className="text-link" style={{ marginTop: '.8rem' }} data-testid="link-home-support">Go to Support</Link>
+          </div>
         </div>
       </section>
     </Shell>
