@@ -27,7 +27,7 @@ const APP_LIST: App[] = [
     who: 'For guests of salons that use LeNouPOS',
     text: 'Your salon in your pocket. Book a visit, check in when you arrive, and see your points, balance and past visits in one place.',
     points: ['Book, move or cancel appointments', 'Scan to check in at the salon', 'Points, balance and e-gifts'],
-    where: 'App Store · Google Play coming soon', href: APPS.mylenou, button: 'Get MyLeNou on the App Store',
+    where: 'App Store · Google Play coming soon', href: APPS.mylenou, button: 'Visit my.lenouai.com',
   },
 ];
 

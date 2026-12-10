@@ -55,8 +55,8 @@ export function Header() {
 export const APPS = {
   lenouai: 'https://app.lenouai.com',
   lenoupos: 'https://pos.lenouai.com',
-  // my.lenouai.com is not built yet (owner 10/12/2026): MyLeNou links go to its App Store page until then.
-  mylenou: 'https://apps.apple.com/app/id6837877881',
+  mylenou: 'https://my.lenouai.com',
+  mylenouAppStore: 'https://apps.apple.com/app/id6837877881',
 };
 
 export function Footer() {
