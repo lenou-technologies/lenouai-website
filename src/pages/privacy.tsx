@@ -34,7 +34,7 @@ const sections: Sec[] = [
     <ul>
       <li>To provide the App's features: storing and organizing what you enter, reminders, weather, receipts, Voice Notes, Duo sharing, data export and account deletion.</li>
       <li>To run the AI assistant and voice features you ask for (see section 5).</li>
-      <li>To manage subscriptions bought through the App Store.</li>
+      <li>To manage subscriptions bought through the App Store or Google Play.</li>
       <li>To send service emails, such as confirming that your account has been deleted or telling a Duo member that their Duo has ended. We do not send marketing emails.</li>
       <li>To keep the App and the Website secure, prevent abuse, troubleshoot and meet legal obligations.</li>
       <li>To answer your questions and requests.</li>
@@ -59,7 +59,8 @@ const sections: Sec[] = [
       <li><strong>ElevenLabs</strong>: turns your voice recordings into text and reads replies aloud. This happens only when you use voice features and agree to send the recording.</li>
       <li><strong>WeatherAPI.com</strong>: shows local weather. It receives only your location rounded to about 1 km (see section 3), and that location is never stored.</li>
       <li><strong>Apple</strong>: processes App Store purchases and subscriptions. If you subscribe, we receive transaction information from Apple to confirm your subscription. We never receive your payment card details.</li>
-      <li><strong>RevenueCat</strong>: keeps track of your App Store subscription status. It receives an app-specific customer ID and your purchase records from Apple. It does not receive your name, your email or your financial entries.</li>
+      <li><strong>Google</strong>: processes Google Play purchases and subscriptions on Android. If you subscribe, we receive transaction information from Google to confirm your subscription. We never receive your payment card details.</li>
+      <li><strong>RevenueCat</strong>: keeps track of your App Store or Google Play subscription status. It receives an app-specific customer ID and your purchase records from Apple or Google. It does not receive your name, your email or your financial entries.</li>
       <li><strong>Resend</strong>: sends account emails, such as the confirmation that your account was deleted.</li>
       <li><strong>Render</strong>: hosts the App's servers in the United States (Virginia).</li>
       <li><strong>Supabase (on Amazon Web Services)</strong>: hosts the App's database and file storage in the United States.</li>
@@ -92,7 +93,7 @@ const sections: Sec[] = [
     <p>When deletion is complete, we send a confirmation to your sign-in email address. We keep that address only to send the confirmation, for no more than 24 hours, and then delete it.</p>
     <p>LeNou Duo: if you are a Duo member, you leave the Duo automatically. If you own a Duo, the Duo ends for both members, and we email your partner to let them know. Your partner keeps their own data, but data shared within the Duo, including joint accounts, is deleted.</p>
     <p>Deleted data cannot be restored from the app. Copies may remain in encrypted database backups and in our storage provider's recovery copies for up to 30 days before they are permanently removed. We do not use backups to restore deleted accounts.</p>
-    <p>Deleting your account does not cancel an Apple subscription. Manage or cancel subscriptions in your iPhone Settings → Apple Account → Subscriptions.</p>
+    <p>Deleting your account does not cancel a subscription. Manage or cancel an Apple subscription in your iPhone Settings → Apple Account → Subscriptions, and a Google Play subscription in the Google Play app → Profile → Payments &amp; subscriptions → Subscriptions.</p>
   </> },
   { id: 'inquiries', title: 'Your choices and rights', body: <>
     <ul>
@@ -134,7 +135,7 @@ export default function Privacy() {
         <p>LeNou AI | {config.legalCompanyName}</p>
       </PageHero>
       <div className="[&_.legal-sec_p+p]:mt-4 [&_.legal-sec_ul]:list-disc [&_.legal-sec_ul]:pl-6 [&_.legal-sec_p+ul]:mt-4 [&_.legal-sec_ul+p]:mt-4">
-        <LegalDoc sections={sections} banner={<><strong>Effective date: October 29, 2026</strong><br /><strong>Last updated: November 25, 2026</strong></>} />
+        <LegalDoc sections={sections} banner={<><strong>Effective date: October 29, 2026</strong><br /><strong>Last updated: December 24, 2026</strong></>} />
       </div>
     </Shell>
   );
