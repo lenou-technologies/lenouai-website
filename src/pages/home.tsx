@@ -1,10 +1,10 @@
 import { Link } from 'wouter';
-import { Shell, APPS } from '@/components/site';
+import { Shell, APPS, STORES } from '@/components/site';
 import { config, usePageMeta } from '@/lib/site';
 
 type App = {
   id: string; name: string; icon: string; bordered?: boolean; who: string; text: string;
-  points: string[]; where: string; href: string; button: string;
+  points: string[]; where: string; stores: { appStore: string; googlePlay: string }; href: string; button: string;
 };
 
 const APP_LIST: App[] = [
@@ -13,21 +13,21 @@ const APP_LIST: App[] = [
     who: 'For busy people and small business owners',
     text: 'Your AI life assistant. Keep your plans, money, business records and receipts in one calm place, with Nori, an assistant that helps you organize what you enter.',
     points: ['Daily planning and tasks', 'Personal and business money you enter yourself', 'Receipts and voice notes'],
-    where: 'iPhone · Android coming soon', href: APPS.lenouai, button: 'Visit app.lenouai.com',
+    where: 'iPhone, iPad and Android', stores: STORES.lenouai, href: APPS.lenouai, button: 'Visit app.lenouai.com',
   },
   {
     id: 'lenoupos', name: 'LeNouPOS', icon: '/apps/lenoupos.png',
     who: 'For nail salons, spas and hair salons',
     text: "The salon's front desk, break room and team in one app: check-in, fair turns, appointments, checkout and payroll.",
     points: ['Fair turns on a break-room iPad', 'Online booking and a salon website', 'Technician app with daily earnings'],
-    where: 'iPad and iPhone · Plans from $199 a month', href: APPS.lenoupos, button: 'Visit pos.lenouai.com',
+    where: 'iPad and iPhone · Staff app on Android · Plans from $199 a month', stores: STORES.lenoupos, href: APPS.lenoupos, button: 'Visit pos.lenouai.com',
   },
   {
     id: 'mylenou', name: 'MyLeNou', icon: '/apps/mylenou.png',
     who: 'For guests of salons that use LeNouPOS',
     text: 'Your salon in your pocket. Book a visit, check in when you arrive, and see your points, balance and past visits in one place.',
     points: ['Book, move or cancel appointments', 'Scan to check in at the salon', 'Points, balance and e-gifts'],
-    where: 'App Store · Google Play coming soon', href: APPS.mylenou, button: 'Visit my.lenouai.com',
+    where: 'iPhone and Android', stores: STORES.mylenou, href: APPS.mylenou, button: 'Visit my.lenouai.com',
   },
 ];
 
@@ -64,6 +64,11 @@ export default function Home() {
                 <p>{a.text}</p>
                 <ul>{a.points.map(p => <li key={p}>{p}</li>)}</ul>
                 <p className="app-where">{a.where}</p>
+                <p className="app-stores">
+                  <a href={a.stores.appStore} className="text-link" data-testid={`link-app-store-${a.id}`}>App Store</a>
+                  <span aria-hidden="true"> · </span>
+                  <a href={a.stores.googlePlay} className="text-link" data-testid={`link-google-play-${a.id}`}>Google Play</a>
+                </p>
                 <a href={a.href} className="btn btn-primary" data-testid={`link-app-${a.id}`}>{a.button}</a>
               </article>
             ))}

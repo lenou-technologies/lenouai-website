@@ -1,11 +1,11 @@
 import { Link } from 'wouter';
-import { Shell, PageHero, EmailValue, PhoneValue, SmsNote, APPS } from '@/components/site';
+import { Shell, PageHero, EmailValue, PhoneValue, SmsNote, APPS, STORES } from '@/components/site';
 import { config, usePageMeta } from '@/lib/site';
 
 // LeNouAI answers kept from the earlier lenouai.com/support page (the App Store and
 // Google Play listings of LeNouAI point here).
 const LENOUAI_FAQ = [
-  ['Where can I get LeNou AI?', 'On iPhone, from the App Store. Android is coming soon.'],
+  ['Where can I get LeNou AI?', 'On iPhone and iPad from the App Store, and on Android from Google Play.'],
   ['Does LeNou AI connect to my bank?', 'LeNou AI is designed around information you enter manually. It does not offer direct bank connectivity, and it is not a bank or financial institution.'],
   ['Does LeNou AI give financial or tax advice?', 'No. LeNou AI is an organization and productivity tool. Any information from the AI assistant is general and should not be treated as professional financial, investment, tax, or legal advice.'],
   ['What is my AI assistant called?', 'You choose your assistant\'s name during account setup, rather than use a single default name shared by every user.'],
@@ -67,7 +67,7 @@ export default function Support() {
               <p>For a booking, a visit, points, balance or a membership, please contact your salon. Something not working in the app? Contact us.</p>
               <h4>Account deletion</h4>
               <p>In the app: Profile → Delete Account. Your visits, points and balance stay with each salon; ask the salon if you want them removed.</p>
-              <p><a href={APPS.mylenou} className="text-link" data-testid="link-support-mylenou">my.lenouai.com</a> · <a href={APPS.mylenouAppStore} className="text-link" data-testid="link-support-mylenou-store">MyLeNou on the App Store</a></p>
+              <p><a href={APPS.mylenou} className="text-link" data-testid="link-support-mylenou">my.lenouai.com</a> · <a href={APPS.mylenouAppStore} className="text-link" data-testid="link-support-mylenou-store">MyLeNou on the App Store</a> · <a href={STORES.mylenou.googlePlay} className="text-link" data-testid="link-support-mylenou-play">on Google Play</a></p>
             </article>
           </div>
         </section>

@@ -59,6 +59,13 @@ export const APPS = {
   mylenouAppStore: 'https://apps.apple.com/app/id6837877881',
 };
 
+// Store pages of the three apps (all three on the App Store and Google Play since 01/01/2027).
+export const STORES = {
+  lenouai: { appStore: 'https://apps.apple.com/app/id6828647875', googlePlay: 'https://play.google.com/store/apps/details?id=com.lenouai.app' },
+  lenoupos: { appStore: 'https://apps.apple.com/app/id6834465625', googlePlay: 'https://play.google.com/store/apps/details?id=com.lenouai.pos' },
+  mylenou: { appStore: APPS.mylenouAppStore, googlePlay: 'https://play.google.com/store/apps/details?id=com.lenouai.mylenou' },
+};
+
 export function Footer() {
   const year = new Date().getFullYear();
   return (
